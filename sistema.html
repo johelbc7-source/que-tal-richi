@@ -1764,5 +1764,38 @@
       });
     });
   </script>
+<div id="bloqueo-acceso" style="position:fixed;inset:0;background:#0b2545;color:#fff;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:sans-serif;padding:20px;">
+  <div style="background:#13315c;padding:28px;border-radius:12px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.4);">
+    <h2 style="margin:0 0 8px;">QUÉ TAL RICHI</h2>
+    <p style="margin:0 0 18px;font-size:14px;opacity:0.9;">Ingresa el código de 4 dígitos para continuar</p>
+    <input id="input-pin" type="password" inputmode="numeric" maxlength="4" placeholder="****" style="width:100%;box-sizing:border-box;padding:12px;font-size:22px;text-align:center;letter-spacing:8px;border-radius:8px;border:none;margin-bottom:12px;" />
+    <button id="btn-pin" type="button" style="width:100%;padding:12px;font-size:16px;font-weight:bold;background:#198754;color:#fff;border:none;border-radius:8px;cursor:pointer;">Entrar</button>
+    <p id="error-pin" style="color:#ff8a80;font-size:13px;margin:10px 0 0;min-height:18px;"></p>
+  </div>
+</div>
+<script>
+(function() {
+  const CLAVE_CORRECTA = "4223";
+  const overlay = document.getElementById("bloqueo-acceso");
+  const input = document.getElementById("input-pin");
+  const btn = document.getElementById("btn-pin");
+  const errorMsg = document.getElementById("error-pin");
+
+  function validarPin() {
+    if (input.value.trim() === CLAVE_CORRECTA) {
+      overlay.style.display = "none";
+    } else {
+      errorMsg.textContent = "Código incorrecto. Intenta de nuevo.";
+      input.value = "";
+      input.focus();
+    }
+  }
+
+  btn.addEventListener("click", validarPin);
+  input.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") validarPin();
+  });
+})();
+</script>
 </body>
 </html>
